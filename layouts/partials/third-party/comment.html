@@ -1,19 +1,43 @@
 {{- $comment := .Site.Params.daisy.comment -}}
 {{- if $comment.enable -}}
   {{- if and hugo.IsServer $comment.disable_on_local -}}
-    <p>Comments are setted to be disabled when the site is being served by local server.</p>
+    <p>Comments are disabled when the site is being served by a local server.</p>
   {{- else -}}
-    <script src="https://giscus.app/client.js"
-            data-repo="{{ $comment.repo }}"
-            data-repo-id="{{ $comment.repo_id }}"
-            data-category="{{ $comment.category }}"
-            data-category-id="{{ $comment.category_id }}"
-            data-mapping="{{ $comment.mapping }}"
-            data-reactions-enabled="{{ $comment.reactions_enabled }}"
-            data-emit-metadata="{{ $comment.emit_metadata }}"
-            data-theme="light"
-            crossorigin="anonymous"
-            async>
+    <script>
+      (function () {
+        var storedTheme = null;
+        try {
+          storedTheme = localStorage.getItem("theme");
+        } catch (err) {}
+        if (storedTheme !== "light" && storedTheme !== "dark") {
+          storedTheme = "system";
+        }
+        var systemDark = window.matchMedia
+          ? window.matchMedia("(prefers-color-scheme: dark)").matches
+          : false;
+        var isDark =
+          storedTheme === "dark" ||
+          (storedTheme === "system" && systemDark);
+
+        var giscusScript = document.createElement("script");
+        var attributes = {
+          src: "https://giscus.app/client.js",
+          "data-repo": {{ $comment.repo | jsonify | safeJS }},
+          "data-repo-id": {{ $comment.repo_id | jsonify | safeJS }},
+          "data-category": {{ $comment.category | jsonify | safeJS }},
+          "data-category-id": {{ $comment.category_id | jsonify | safeJS }},
+          "data-mapping": {{ $comment.mapping | jsonify | safeJS }},
+          "data-reactions-enabled": {{ $comment.reactions_enabled | jsonify | safeJS }},
+          "data-emit-metadata": {{ $comment.emit_metadata | jsonify | safeJS }},
+          "data-theme": isDark ? "noborder_dark" : "noborder_light",
+          crossorigin: "anonymous",
+          async: ""
+        };
+        Object.keys(attributes).forEach(function (name) {
+          giscusScript.setAttribute(name, attributes[name]);
+        });
+        document.currentScript.parentNode.appendChild(giscusScript);
+      })();
     </script>
   {{- end -}}
 {{- end -}}
