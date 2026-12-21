@@ -7,11 +7,7 @@
 {{- end -}}
 
 {{- define "main" -}}
-  {{- with .Content -}}
-    <div class="article-content">
-      {{- . -}}
-    </div>
-  {{- end -}}
+  {{- partial "components/protected-content.html" (dict "page" .) -}}
   {{- with .Sections -}}
     {{- partial "components/section-list" . -}}
   {{- end -}}

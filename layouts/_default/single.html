@@ -2,11 +2,6 @@
   <h1 class="article-title single-title">{{ .Title }}</h1>
   <div class="article-metadata">{{ partial "components/metadata.html" . }}</div>
   {{- partial "components/top-refs" . -}}
-  {{- with .Content -}}
-    <div class="article-content">
-      {{- . -}}
-    </div>
-  {{- end -}}
-  {{/* {{ partial "components/page-nav" . }} */}}
+  {{- partial "components/protected-content.html" (dict "page" .) -}}
 {{- end -}}
 {{- /* vim:set ft=gohtmltmpl ts=2 sw=2: */ -}}

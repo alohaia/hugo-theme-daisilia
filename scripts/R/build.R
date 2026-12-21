@@ -27,7 +27,7 @@ build_one <- function(io) {
         return()
     }
 
-    if (xfun::Rscript(shQuote(c("utils/R/build_one.R", io))) != 0) {
+    if (xfun::Rscript(shQuote(c("scripts/R/build_one.R", io))) != 0) {
         unlink(io[2])
         stop("Failed to compile ", io[1], " to ", io[2])
     }

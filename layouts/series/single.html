@@ -2,15 +2,15 @@
   <h1 class="article-title">{{ .Title }}</h1>
   <div class="article-metadata">{{ partial "components/metadata.html" . }}</div>
   {{- partial "components/top-refs" . -}}
-  <div class="article-content">
+  {{- $contentPage := . -}}
+  {{- $notice := "" -}}
   {{- if .Params.copy -}}
-    {{- $copyPage := .GetPage .Params.copy -}}
-    <div class="article-copy">This page is a duplicate of <a href="{{ $copyPage.RelPermalink }}">{{ $copyPage.Title }}</a> under <a href="{{ $copyPage.Parent.RelPermalink }}">{{ $copyPage.Parent.Title }}</a>.</div>
-    {{- $copyPage.Content -}}
-  {{- else -}}
-    {{- .Content -}}
+    {{- with .GetPage .Params.copy -}}
+      {{- $contentPage = . -}}
+      {{- $notice = printf `<div class="article-copy">This page is a duplicate of <a href="%s">%s</a> under <a href="%s">%s</a>.</div>` .RelPermalink .Title .Parent.RelPermalink .Parent.Title -}}
+    {{- end -}}
   {{- end -}}
-  </div>
+  {{- partial "components/protected-content.html" (dict "page" . "contentPage" $contentPage "notice" $notice) -}}
 {{- end -}}
 
 {{- define "seriesList" -}}

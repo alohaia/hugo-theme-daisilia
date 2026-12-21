@@ -1,0 +1,44 @@
+{{- /*
+  Render a page's article content, encrypting it when the page (or the page it
+  copies its content from) defines `passwd` in its front matter.
+
+  `hugo` writes the plaintext into a marker only during the encryption build
+  (HUGO_ENCRYPT_PLAINTEXT=1).  A normal build emits a locked placeholder, so a
+  bare `hugo` run can never publish protected content.
+*/ -}}
+{{- $page := .page -}}
+{{- $contentPage := .contentPage | default $page -}}
+{{- $notice := .notice | default "" -}}
+{{- $passwd := "" -}}
+{{- with $page.Params.passwd -}}{{ $passwd = printf "%v" . }}{{- end -}}
+{{- if not $passwd -}}
+  {{- with $contentPage.Params.passwd -}}{{ $passwd = printf "%v" . }}{{- end -}}
+{{- end -}}
+{{- if $passwd -}}
+{{- if os.Getenv "HUGO_ENCRYPT_PLAINTEXT" -}}
+<link rel="stylesheet" href="/css/encrypt-page.css">
+<script src="/js/encrypt-page.js"></script>
+<div class="article-content encrypted-content" data-encrypt-page data-passwd="{{ $passwd | base64Encode }}">
+{{- with $notice }}{{ . | safeHTML }}{{ end -}}
+{{- $contentPage.Content -}}
+<span class="encrypt-end-marker" data-encrypt-end aria-hidden="true"></span>
+</div>
+{{- else -}}
+<div class="article-content encrypted-content encrypted-content-placeholder" data-encrypted-placeholder>
+  <div class="encrypt-locked">
+    <div class="encrypt-lock-icon" aria-hidden="true">🔒</div>
+    <p class="encrypt-locked-title">Encrypted Page</p>
+    <p class="encrypt-locked-desc">Please enter password</p>
+  </div>
+</div>
+{{- end -}}
+{{- else -}}
+  {{- $content := $contentPage.Content -}}
+  {{- if or $notice $content -}}
+<div class="article-content">
+{{- with $notice }}{{ . | safeHTML }}{{ end -}}
+{{- $content -}}
+</div>
+  {{- end -}}
+{{- end -}}
+{{- /* vim:set ft=gohtmltmpl ts=2 sw=2: */ -}}

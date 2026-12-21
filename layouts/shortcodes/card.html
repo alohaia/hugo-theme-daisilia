@@ -1,12 +1,21 @@
+{{- $card := .Site.GetPage (print "/cards/" (.Get "src")) -}}
+{{- $content := "" -}}
+{{- with $card -}}
+  {{- if .Params.passwd -}}
+    {{- $content = `<div class="encrypt-locked-inline"><span aria-hidden="true">🔒</span>Original page is encrypted.</div>` -}}
+  {{- else -}}
+    {{- $content = .Content -}}
+  {{- end -}}
+{{- end -}}
 {{- if (.Get "plain") -}}
 <div class="tab-card plain">
-  {{- (.Site.GetPage (print "/cards/" (.Get "src"))).Content -}}
+  {{- $content -}}
 </div>
 {{- else -}}
 <details{{ if .Get "open" }} open{{ end }} class="tab tab-card {{ (or (.Get "style") "default") }}"{{ with .Get "id" }} id="{{ . }}"{{ end }}>
   <summary class="tab-sum"><span class="tab-sum-content"><a class="page" href="{{ print "/cards/" (.Get "src") }}">{{ (or (.Get "title") (.Get "src")) }}</a></span><i class="tab-sum-trigger"></i></summary>
   <div class="tab-content">
-    {{- (.Site.GetPage (print "/cards/" (.Get "src"))).Content -}}
+    {{- $content -}}
   </div>
 </details>
 {{- end -}}

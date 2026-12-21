@@ -2,11 +2,7 @@
   <h1 class="article-title">{{ .Title }}</h1>
   <div class="article-metadata">{{ partial "components/metadata.html" . }}</div>
   {{- partial "components/top-refs" . -}}
-  {{- with .Content -}}
-    <div class="article-content">
-      {{- . -}}
-    </div>
-  {{- end -}}
+  {{- partial "components/protected-content.html" (dict "page" .) -}}
   {{- with .Sections -}}
     {{- partial "components/section-list" . -}}
   {{- end -}}

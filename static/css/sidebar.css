@@ -85,6 +85,9 @@
     font-size: 85%;
     color: var(--ui-fg-muted);
 }
+.sidebar-nav-item + .sidebar-nav-item {
+    margin-left: 0.25em;
+}
 .sidebar-nav-item:hover {
     border-bottom: 1px solid;
 }
@@ -482,4 +485,3 @@ input#calendar-year, input#calendar-month {
 .calendar:hover .calendar-body {
     max-height: 999px;
 }
-

@@ -1,12 +1,18 @@
 {{- /* FUNCTION summary begin */ -}}
 {{- $page := . -}}
 {{- if .Params.copy }}{{ $page = .GetPage .Params.copy }}{{ end -}}
+{{- $passwd := .Params.passwd -}}
+{{- if and (not $passwd) $page.Params.passwd }}{{ $passwd = $page.Params.passwd }}{{ end -}}
+{{- if $passwd -}}
+<div class="summary article-content encrypt-summary-locked"><span aria-hidden="true">🔒</span>Encryped content, need password.</div>
+{{- else -}}
 {{- $sum := $page.Summary -}}
 {{- if and (not (strings.Contains .RawContent "<!--more-->")) (not .Params.summary) -}}
   {{- $sum = printf "<p>%s</p>" ($sum | plainify | strings.Truncate site.Params.daisy.summary_length) -}}
 {{- else -}}
   {{- $sum = $page.Summary | replaceRE "<a\\shref=('#.*?'|\"#.*?\")>(.*?)</a>" "$2" -}}
 {{- end -}}
-{{- /* FUNCTION summary begin */ -}}
+{{- /* FUNCTION summary end */ -}}
 {{- if $sum }}<div class="summary article-content">{{ $sum | safeHTML }}</div>{{ end -}}
+{{- end -}}
 {{- /* vim:set ft=gohtmltmpl ts=2 sw=2: */ -}}

@@ -1,11 +1,11 @@
 {{- $theme := .Site.Params.daisy -}}
 {{- $page := . }}{{ if .Params.copy }}{{ $page = .GetPage .Params.copy }}{{ end -}}
-{{- $hasTOC := ge (len $page.TableOfContents) 40 -}}
+{{- $passwd := .Params.passwd }}{{ if not $passwd }}{{ $passwd = $page.Params.passwd }}{{ end -}}
+{{- $hasTOC := and (not $passwd) (ge (len $page.TableOfContents) 40) -}}
 <div class="sidebar-container">
   <div class="sidebar-nav" data-pjax>
     {{- if $hasTOC -}}
-      <span role="button" class="sidebar-nav-item sidebar-nav-series">Table of Contents</span>
-      <span role="button" class="sidebar-nav-item sidebar-nav-overview">Overview</span>
+      <span role="button" class="sidebar-nav-item sidebar-nav-series">Table of Contents</span><span role="button" class="sidebar-nav-item sidebar-nav-overview">Overview</span>
     {{- end -}}
   </div>
   <div class="sidebar-content">

@@ -14,7 +14,7 @@
 
 {{- define "_structure" -}}
 <ul class="series-list">
-{{- range (where .Pages "Params.draft" false).ByWeight -}}
+{{- range (where .Pages "Draft" false).ByWeight -}}
   <li>
     <a class="series-item{{ if le (.Content | len) 0 }} empty{{ end }}" href="{{ .RelPermalink }}">{{ .Title }}</a>
     {{- if eq .Kind "section" | and .Pages -}}

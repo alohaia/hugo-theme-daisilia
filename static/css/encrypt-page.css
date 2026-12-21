@@ -1,0 +1,88 @@
+/* Password-protected page prompt */
+.encrypted-content [hidden] {
+  display: none !important;
+}
+
+.encrypt-locked {
+  margin: 2.5rem auto;
+  padding: 2rem 1.5rem;
+  max-width: 32rem;
+  text-align: center;
+  background: var(--surface-1);
+  border: 2px dashed var(--border);
+  border-radius: 8px;
+}
+
+.encrypt-lock-icon {
+  font-size: 2.5rem;
+  line-height: 1;
+  margin-bottom: 0.75rem;
+}
+
+.encrypt-locked-title {
+  margin: 0 0 0.5rem;
+  font-size: 1.25rem;
+  font-weight: 600;
+  color: var(--main-fg);
+}
+
+.encrypt-locked-desc {
+  margin: 0 0 1.25rem;
+  color: var(--weak-text-fg);
+  font-size: 0.925rem;
+  line-height: 1.7;
+}
+
+.encrypt-form {
+  display: flex;
+  gap: 0.5rem;
+  justify-content: center;
+  flex-wrap: wrap;
+}
+
+.encrypt-form input[type="password"] {
+  min-width: 12rem;
+  flex: 1 1 12rem;
+  max-width: 18rem;
+  padding: 0.55rem 0.75rem;
+  color: var(--main-fg);
+  background: var(--main-bg);
+  border: 1px solid var(--border-strong);
+  border-radius: 4px;
+  font: inherit;
+}
+
+.encrypt-form input[type="password"]:focus {
+  outline: 2px solid var(--accent-soft);
+  border-color: var(--accent);
+}
+
+.encrypt-form button {
+  padding: 0.55rem 1.25rem;
+  color: var(--ui-fg-0);
+  background: var(--accent);
+  border: 0;
+  border-radius: 4px;
+  font: inherit;
+  cursor: pointer;
+}
+
+.encrypt-form button:hover {
+  background: var(--accent-hover);
+}
+
+.encrypt-error {
+  margin: 0.9rem 0 0;
+  color: var(--state-danger, #c0392b);
+  font-size: 0.9rem;
+}
+
+.encrypt-summary-locked,
+.encrypt-locked-inline {
+  color: var(--weak-text-fg);
+  font-size: 0.925rem;
+}
+
+.encrypted-content-placeholder {
+  min-height: 12rem;
+}

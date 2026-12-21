@@ -1,9 +1,5 @@
 {{- define "main" -}}
-  {{- with .Content -}}
-    <div class="article-content">
-      {{- . -}}
-    </div>
-  {{- end -}}
+  {{- partial "components/protected-content.html" (dict "page" .) -}}
   {{- partial "components/pagination-page-list" . -}}
 {{- end -}}
 

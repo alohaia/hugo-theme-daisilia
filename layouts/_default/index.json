@@ -1,16 +1,23 @@
 {{- $.Scratch.Add "index" slice -}}
 {{- range (append .Site.RegularPages (where .Site.Pages "Kind" "section")) -}}
-  {{- /* FUNCTION summary begin */ -}}
   {{- $page := . -}}
   {{- if .Params.copy }}{{ $page = .GetPage .Params.copy }}{{ end -}}
-  {{- $sum := $page.Summary -}}
-  {{- if and (not (strings.Contains .RawContent "<!--more-->")) (not .Params.summary) -}}
-    {{- $sum = printf "<p>%s</p>" ($sum | plainify | strings.Truncate site.Params.daisy.summary_length) -}}
-  {{- else -}}
-    {{- $sum = $page.Summary | replaceRE "<a\\shref=('#.*?'|\"#.*?\")>(.*?)</a>" "$2" -}}
+  {{- $passwd := .Params.passwd -}}
+  {{- if and (not $passwd) $page.Params.passwd }}{{ $passwd = $page.Params.passwd }}{{ end -}}
+  {{- $sum := "" -}}
+  {{- $contents := "" -}}
+  {{- if not $passwd -}}
+    {{- /* FUNCTION summary begin */ -}}
+    {{- $sum = $page.Summary -}}
+    {{- if and (not (strings.Contains .RawContent "<!--more-->")) (not .Params.summary) -}}
+      {{- $sum = printf "<p>%s</p>" ($sum | plainify | strings.Truncate site.Params.daisy.summary_length) -}}
+    {{- else -}}
+      {{- $sum = $page.Summary | replaceRE "<a\\shref=('#.*?'|\"#.*?\")>(.*?)</a>" "$2" -}}
+    {{- end -}}
+    {{- /* FUNCTION summary end */ -}}
+    {{- $contents = .Plain -}}
   {{- end -}}
-  {{- /* FUNCTION summary end */ -}}
-  {{- $.Scratch.Add "index" (dict "title" .Title "tags" .Params.tags "contents" .Plain "permalink" .RelPermalink "summary" (replaceRE `<a href="#.*?">(.*?)</a>` "$1" $sum) "date" (.Date.Format "2006-01-02") "edit" (.Lastmod.Format "2006-01-02") "section" .Section) -}}
+  {{- $.Scratch.Add "index" (dict "title" .Title "tags" .Params.tags "contents" $contents "permalink" .RelPermalink "summary" (replaceRE `<a href="#.*?">(.*?)</a>` "$1" $sum) "date" (.Date.Format "2006-01-02") "edit" (.Lastmod.Format "2006-01-02") "section" .Section "locked" (not (not $passwd))) -}}
 {{- end -}}
 {{- $.Scratch.Get "index" | jsonify -}}
 {{- /* vim:set ft=gohtmltmpl ts=2 sw=2: */ -}}
