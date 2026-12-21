@@ -63,4 +63,4 @@ site repository.
 
 ## Shortcodes
 
-[中文文档](https://aya.org.cn/projects/daisilia-主题/)
+[Chinese documentation](https://aya.org.cn/projects/daisilia-主题/)

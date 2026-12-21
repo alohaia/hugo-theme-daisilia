@@ -297,12 +297,12 @@ async function main() {
     process.exit(1);
   });
   previewServer.listen(previewPort, "127.0.0.1", () => {
-    console.log(`[preview] 实时预览地址: http://localhost:${previewPort}/`);
+    console.log(`[preview] Preview URL: http://localhost:${previewPort}/`);
     console.log(
-      `[preview] Hugo 内部服务: http://127.0.0.1:${hugoPort}/（仅用于代理，不直接访问）`
+      `[preview] Internal Hugo server: http://127.0.0.1:${hugoPort}/ (proxy only, do not open directly)`
     );
     console.log(
-      "[preview] 受保护页面可追加 ?passwd=密码 解锁；按 Ctrl+C 停止。"
+      "[preview] Append ?passwd=<password> to protected pages to unlock; press Ctrl+C to stop."
     );
   });
 }

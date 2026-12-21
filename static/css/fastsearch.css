@@ -105,7 +105,7 @@
     background: transparent;
 }
 #searchResults:empty::after {
-    content: "没有找到匹配的文章";
+    content: "No matching articles found";
     display: block;
     padding: 48px 12px;
     color: var(--ui-fg-muted);

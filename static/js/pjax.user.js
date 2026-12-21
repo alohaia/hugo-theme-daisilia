@@ -16,7 +16,7 @@ document.addEventListener("DOMContentLoaded", function() {
     });
 });
 
-// Pjax 开始时执行的函数
+// Runs when Pjax starts
 document.addEventListener("pjax:send", function () {
     siteRoot.classList.add("pjax-loading");
 
@@ -28,7 +28,7 @@ document.addEventListener("pjax:send", function () {
     });
 });
 
-// Pjax 完成之后执行的函数
+// Runs after Pjax completes
 var lastSeries = decodeURI(window.location.pathname.split("/")[2]);
 document.addEventListener("pjax:complete", function () {
     siteRoot.classList.remove("pjax-loading");

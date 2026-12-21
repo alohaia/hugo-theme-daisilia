@@ -214,7 +214,7 @@ async function initializePage() {
         console.log("scroll to", hash)
         await scrollToAnchor(hash)
 
-        // 恢复 URL 中的 hash
+        // Restore the hash in the URL
         history.replaceState(
             null,
             "",

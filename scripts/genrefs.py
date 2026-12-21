@@ -32,7 +32,7 @@ for subdir, _, files in os.walk(rootdir):
     file_pathes.append(re.sub(r'/+', '/', full_path))
 
 # return file, anchor
-#   - file: file path like 'series/病原生物学/_index.md'
+#   - file: file path like 'series/biology/_index.md'
 #   - anchor: anchor, '' for empty heaing and top
 def ref2pos(ref, reldir, path, linenr):
   [file, anchor] = ref.split('#') if len(ref.split('#')) == 2 else [ref, '']

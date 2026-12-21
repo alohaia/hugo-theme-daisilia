@@ -61,7 +61,7 @@
       {{- end -}}
       {{- with $theme.links -}}
       <div class="sidebar-links">
-        <div class="sidebar-links-title"><i class="fas fa-user-friends"></i>友链</div>
+        <div class="sidebar-links-title"><i class="fas fa-user-friends"></i>Links</div>
         {{- range $text,$url := . -}}
         <a class="sidebar-links-item" href="{{ $url }}" target="_blank">{{ $text | markdownify }}</a>
         {{- end -}}
@@ -71,19 +71,18 @@
   </div>
   <div class="sidebar-theme">
     <fieldset id="theme-switcher">
-      <legend>主题</legend>
       <div class="theme-switcher-options">
         <label>
           <input type="radio" name="theme" value="light">
-          <span><i class="fas fa-sun" aria-hidden="true"></i>亮色</span>
+          <span><i class="fas fa-sun" aria-hidden="true"></i>Light</span>
         </label>
         <label>
           <input type="radio" name="theme" value="dark">
-          <span><i class="fas fa-moon" aria-hidden="true"></i>暗色</span>
+          <span><i class="fas fa-moon" aria-hidden="true"></i>Dark</span>
         </label>
         <label>
           <input type="radio" name="theme" value="system" checked> <!-- default -->
-          <span><i class="fas fa-circle-half-stroke" aria-hidden="true"></i>跟随系统</span>
+          <span><i class="fas fa-circle-half-stroke" aria-hidden="true"></i>System</span>
         </label>
       </div>
     </fieldset>

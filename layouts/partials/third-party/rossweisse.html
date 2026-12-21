@@ -88,14 +88,14 @@
     toggle.id = 'rossweisse-toggle';
     toggle.type = 'button';
     toggle.setAttribute('aria-pressed', 'false');
-    toggle.textContent = '聚焦';
+    toggle.textContent = 'Focus';
     document.body.appendChild(host);
     document.body.appendChild(toggle);
 
     toggle.addEventListener('click', function () {
       var focused = host.classList.toggle('focused');
       toggle.setAttribute('aria-pressed', String(focused));
-      toggle.textContent = focused ? '还原' : '聚焦';
+      toggle.textContent = focused ? 'Restore' : 'Focus';
     });
   }
 
@@ -166,4 +166,3 @@
 })();
 </script>
 {{- /* vim:set ft=gohtmltmpl ts=2 sw=2: */ -}}
-

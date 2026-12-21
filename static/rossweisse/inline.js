@@ -28,7 +28,7 @@
 
   var POSES = {
     duck: {
-      label: '鸭子坐',
+      label: 'Duck Sit',
       icon: 'dongzuo_4.png',
       dir: 'duck',
       json: 'P3_1.json',
@@ -36,7 +36,7 @@
       viewport: { x: -1338.63, y: -630.32, width: 3118, height: 2981.96, padLeft: 0, padRight: 0, padTop: 0, padBottom: 0 }
     },
     lean: {
-      label: '倚靠',
+      label: 'Lean',
       icon: 'dongzuo_5.png',
       dir: 'lean',
       json: 'p3_2.json',
@@ -44,7 +44,7 @@
       viewport: { x: -982.29, y: -1004.2, width: 2653.5, height: 3741.5, padLeft: 0, padRight: 0, padTop: 0, padBottom: 0 }
     },
     pini: {
-      label: '睥睨',
+      label: 'Proud Glance',
       icon: 'dongzuo_2.png',
       dir: 'pini',
       json: 'p3-3.json',
@@ -52,7 +52,7 @@
       viewport: { x: -2166.36, y: -136.24, width: 4335.61, height: 3330.5, padLeft: 0, padRight: 0, padTop: 0, padBottom: 0 }
     },
     zhandou: {
-      label: '战斗',
+      label: 'Battle',
       icon: 'dongzuo_6.png',
       dir: 'zhandou',
       json: 'p3_4.json',
@@ -61,14 +61,14 @@
     }
   };
 
-  // legacy:true 表示改用旧 3.8 模型播放它原本的 touch 动画。
+  // legacy:true means using the old 3.8 model to play its original touch animation.
   var SKIN1_ZONES = [
-    { key: 'other', label: '其他区域', anim: 'confused', x: 0.26, y: 0.7, w: 0.51, h: 0.84 }, // covered by followed areas
-    { key: 'head', label: '头', anim: 'idle1', x: 0.44, y: 0.14, w: 0.125, h: 0.07 },
-    { key: 'head', label: '头部', anim: 'surprise', x: 0.43, y: 0.21, w: 0.135, h: 0.10 },
-    { key: 'chest_thigh', label: '胸部大腿', anim: 'shy', x: 0.40, y: 0.31, w: 0.195, h: 0.32 },
-    { key: 'feet', label: '脚', anim: 'shy', x: 0.44, y: 0.91, w: 0.13, h: 0.85 },
-    { key: 'hand_sword', label: '手/剑（原 touch）', anim: 'touch', legacy: true, x: 0.565, y: 0.12, w: 0.13, h: 0.23 }
+    { key: 'other', label: 'Other Areas', anim: 'confused', x: 0.26, y: 0.7, w: 0.51, h: 0.84 }, // covered by followed areas
+    { key: 'head', label: 'Head', anim: 'idle1', x: 0.44, y: 0.14, w: 0.125, h: 0.07 },
+    { key: 'head', label: 'Forehead', anim: 'surprise', x: 0.43, y: 0.21, w: 0.135, h: 0.10 },
+    { key: 'chest_thigh', label: 'Chest/Thigh', anim: 'shy', x: 0.40, y: 0.31, w: 0.195, h: 0.32 },
+    { key: 'feet', label: 'Feet', anim: 'shy', x: 0.44, y: 0.91, w: 0.13, h: 0.85 },
+    { key: 'hand_sword', label: 'Hand/Sword (Legacy Touch)', anim: 'touch', legacy: true, x: 0.565, y: 0.12, w: 0.13, h: 0.23 }
   ];
 
   var CSS = [
@@ -83,7 +83,7 @@
     '.czn-hit{position:absolute;inset:0;z-index:2;pointer-events:auto;cursor:pointer}',
     '.czn-zones{position:absolute;inset:0;z-index:3;pointer-events:none}',
     '.czn-zone{position:absolute;pointer-events:auto;cursor:pointer;background:transparent}',
-    // 原 touch（legacy 3.8 模型）播放时 zones 保持可见并提到最上层，任意区域都能立刻打断它。
+    // While the original touch (legacy 3.8 model) plays, the zones stay visible and on top so any area can interrupt it immediately.
     '.czn-live.czn-legacy .czn-zones{z-index:7}',
     '.czn-live.czn-skin-2 .czn-zones,.czn-live.czn-pose .czn-zones,.czn-live.czn-loading .czn-zones{display:none}',
     '.czn-menu{position:absolute;right:8px;top:15%;z-index:6;display:flex;flex-direction:column;align-items:flex-end;gap:6px;pointer-events:none}',
@@ -145,14 +145,14 @@
     if (opts.height) host.style.height = opts.height;
     else if (getComputedStyle(host).height === '0px') host.style.height = '640px';
 
-    var menuItems = '<button type="button" class="czn-menu-item idle active" data-pose="idle" title="待机"><span>待机</span></button>';
+    var menuItems = '<button type="button" class="czn-menu-item idle active" data-pose="idle" title="Idle"><span>Idle</span></button>';
     for (var pk in POSES) {
       menuItems += '<button type="button" class="czn-menu-item" data-pose="' + pk + '" title="' + POSES[pk].label + '">' +
         '<img src="' + base + 'assets/ui/' + POSES[pk].icon + '" alt="">' +
         '<span>' + POSES[pk].label + '</span></button>';
     }
     var menuHtml = '<div class="czn-menu">' +
-      '<button type="button" class="czn-menu-toggle" aria-expanded="false" aria-label="动作菜单">动作</button>' +
+      '<button type="button" class="czn-menu-toggle" aria-expanded="false" aria-label="Action menu">Actions</button>' +
       '<div class="czn-menu-list" role="menu">' + menuItems + '</div>' +
     '</div>';
 
@@ -176,11 +176,11 @@
       '</div>' +
       (showSkins
         ? '<div class="czn-skins">' +
-            '<button type="button" data-skin="1">战斗服</button>' +
-            '<button type="button" data-skin="2">金礼服</button>' +
+            '<button type="button" data-skin="1">Battle Outfit</button>' +
+            '<button type="button" data-skin="2">Gold Dress</button>' +
           '</div>'
         : '') +
-      (passthrough ? '<div class="czn-hit" role="button" tabindex="0" aria-label="点击互动"></div>' : '');
+      (passthrough ? '<div class="czn-hit" role="button" tabindex="0" aria-label="Click to interact"></div>' : '');
 
     var panes = host.querySelectorAll('.czn-pane');
     var hit = host.querySelector('.czn-hit');
@@ -266,7 +266,7 @@
     setActivePoseButton();
 
     function play(name) {
-      // 原 touch 播放中点在空白处：结束它并回到 P2，让随后的动作正常播放。
+      // While the original touch is playing, clicking an empty area ends it and returns to P2 so the next action plays normally.
       if (legacyBusy) stopLegacy(true);
       if (!activePlayer) return;
       if (posePlayer && activePlayer === posePlayer) return;
@@ -335,8 +335,8 @@
       document.head.appendChild(s);
     }
 
-    // keepVisible: 切换 pose 时保留当前画面，等新 pose 加载完成再替换，
-    // 避免中间露出底下的 P2 待机模型。
+    // keepVisible: when switching poses, keep the current frame and replace it
+    // after the new pose finishes loading; this avoids exposing the P2 idle model underneath in between.
     function clearPosePlayer(keepVisible) {
       poseToken++;
       poseLoading = false;
@@ -348,7 +348,7 @@
       }
       if (posePane) {
         if (keepVisible) {
-          // 旧画面继续显示在最上层，直到新 pose 的 success 回调把它替换掉。
+          // Keep the old frame on top until the new pose's success callback replaces it.
           if (posePane.firstChild) posePane.classList.add('incoming');
         } else {
           posePane.classList.remove('active');
@@ -359,7 +359,7 @@
     }
 
     function showPose(key, p, holder) {
-      // 原 touch 还在播放时打开 pose，先把它收掉，否则两套模型会叠在一起。
+      // Opening a pose while the original touch is playing: stop it first, otherwise the two models overlap.
       if (legacyBusy) stopLegacy();
       poseKey = key;
       poseReady = true;
@@ -379,8 +379,8 @@
       }
       if (panes[0]) panes[0].classList.remove('active');
       if (panes[1]) panes[1].classList.remove('active');
-      // 新 pose 已就绪，再丢掉旧的画面，避免切换时闪出底下的 P2。
-      // holder 为空表示重复选中当前 pose，此时不要清掉它自己的 canvas。
+      // The new pose is ready; discard the old frame to avoid flashing the P2 underneath.
+      // An empty holder means the current pose was selected again; do not clear its own canvas in that case.
       if (posePane && holder) {
         var slots = posePane.querySelectorAll('.czn-pose-slot');
         for (var i = 0; i < slots.length; i++) {
@@ -406,7 +406,7 @@
       poseReady = false;
       var token = ++poseToken;
       var pane = posePane;
-      // 用一层新的容器承载新 pose，旧 pose 的画面留到新模型成功后再清掉。
+      // Use a fresh container for the new pose; keep the old pose frame until the new model succeeds.
       var holder = document.createElement('div');
       holder.className = 'czn-pose-slot';
       holder.style.cssText = 'position:absolute;inset:0';
@@ -468,7 +468,7 @@
       clearPosePlayer(true);
       poseKey = key;
       setActivePoseButton();
-      // 加载新 pose 期间保持当前画面（czn-loading），不要让 P2 待机模型露出来。
+      // Keep the current frame (czn-loading) while the new pose loads; do not expose the P2 idle model.
       host.classList.add('czn-loading');
       if (posePane) posePane.classList.add('active');
 
@@ -550,8 +550,8 @@
       });
     }
 
-    // 结束/打断原 touch 的公共收尾。调用方负责决定接下来显示什么：
-    // stopLegacy 交给后续流程（激活 P2 或切换皮肤），endLegacy 自己回待机。
+    // Shared teardown for ending/interrupting the original touch. The caller decides what to show next:
+    // stopLegacy hands off to the following flow (activate P2 or switch skin), while endLegacy returns to idle itself.
     function resetLegacyView() {
       clearTimeout(returnTimer);
       legacyBusy = false;
@@ -568,7 +568,7 @@
       currentAnim = 'idle';
     }
 
-    // restoreBase: 打断原 touch 后回到皮肤 1 的 P2 待机（点击区域随之恢复）。
+    // restoreBase: after interrupting the original touch, return to the skin 1 P2 idle state (click areas come back).
     function stopLegacy(restoreBase) {
       resetLegacyView();
       if (restoreBase && currentSkin === '1' && !posePlayer && !poseLoading) activateSkin('1');
@@ -576,7 +576,7 @@
 
     function endLegacy() {
       if (!legacyBusy) return;
-      // 播放完毕：回到皮肤 1 的 P2 待机，点击区域保持可用。
+      // Playback finished: return to the skin 1 P2 idle state; click areas remain available.
       resetLegacyView();
       if (currentSkin === '1' && !posePlayer && !poseLoading) activateSkin('1');
     }
@@ -598,9 +598,9 @@
         try {
           p.setAnimation('touch', false);
           p.play();
-          // 关键：在 pane 还隐藏时同步画一帧。
-          // 第一帧会完成 shader / 纹理上传；画完再切到前面，
-          // 浏览器不会把空的 WebGL canvas 合成出来。
+          // Important: draw a frame synchronously while the pane is still hidden.
+          // The first frame uploads shaders/textures; switch to the front after drawing,
+          // otherwise the browser may composite an empty WebGL canvas.
           p.drawFrame(false);
         } catch (e) {
           resetLegacyView();
@@ -625,7 +625,7 @@
     function playP2(anim) {
       if (destroyed || currentSkin !== '1') return;
       if (posePlayer || poseLoading) return;
-      // 原 touch（旧 3.8 模型）正在播放时，先结束它并回到 P2，再播放新动作。
+      // While the original touch (legacy 3.8 model) is playing, end it and return to P2 before playing the new action.
       if (legacyBusy) stopLegacy(true);
       if (!players['1'] || !playerReady['1']) return;
       if (activePlayer !== players['1'] || activePane !== paneFor('1')) activateSkin('1');
@@ -678,8 +678,8 @@
           })(POSES[key]);
         }
 
-        // 旧 3.8 皮肤 1：给“原 touch”区域用的经典模型。
-        // 默认直接把 player 建好并暂停，第一次点手/剑时不用再加载。
+        // Old 3.8 skin 1: the classic model used for the "original touch" zones.
+        // Build and pause the player by default so the first hand/sword click does not need to load it.
         if (preloadLegacy) ensureLegacyPlayer(null);
       });
     }
@@ -791,7 +791,7 @@
 
     function activateSkin(skin) {
       if (destroyed) return;
-      // pose 加载中不要回到底下的 P2 待机模型，否则切换 pose 时会短暂闪出 P2。
+      // Do not fall back to the P2 idle model while a pose is loading, otherwise switching poses briefly flashes P2.
       if (posePlayer || poseLoading || host.classList.contains('czn-loading')) return;
       if (!players[skin] || !playerReady[skin]) {
         ensurePlayer(skin, function (p) {
@@ -920,10 +920,10 @@
     var zoneEls = host.querySelectorAll('.czn-zone');
     for (var zj = 0; zj < zoneEls.length; zj++) {
       zoneEls[zj].addEventListener('click', function (e) {
-        // 阻止默认行为，避免按下区域时先触发 focus/blur 之类的副作用。
+        // Prevent the default behavior so pressing a zone does not trigger focus/blur side effects first.
         e.preventDefault();
         e.stopPropagation();
-        // 区域在 legacy 播放期间保持可点：任何一个区域都能立刻打断原 touch。
+        // Zones stay clickable during legacy playback: any zone can interrupt the original touch immediately.
         if (this.getAttribute('data-legacy') === '1') playLegacyTouch();
         else playP2(this.getAttribute('data-anim'));
       });

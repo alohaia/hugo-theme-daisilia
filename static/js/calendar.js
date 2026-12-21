@@ -78,7 +78,7 @@ class Calendar {
     }
 
     document.querySelector(".calendar-year-month").innerHTML =
-      `<input type="text" id="calendar-year" placeholder="${this.today.getFullYear()}"/>年<input type="text" id="calendar-month" placeholder="${this.today.getMonth() + 1}"/>月`
+      `<input type="text" id="calendar-year" placeholder="${this.today.getFullYear()}"/> - <input type="text" id="calendar-month" placeholder="${this.today.getMonth() + 1}"/>`
     document.getElementById("calendar-year").value = this.today.getFullYear()
     document.getElementById("calendar-month").value = this.today.getMonth() + 1
 
